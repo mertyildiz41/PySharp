@@ -2,6 +2,8 @@
 
 **Type-safe Python interop for C# — Call Python like it's native code.**
 
+[![NuGet](https://img.shields.io/nuget/v/PySharp.Interop.svg)](https://www.nuget.org/packages/PySharp.Interop) [![NuGet](https://img.shields.io/nuget/dt/PySharp.Interop.svg)](https://www.nuget.org/packages/PySharp.Interop)
+
 PySharp lets you define C# interfaces that map directly to Python classes and modules. No boilerplate, no string-based method calls, no runtime surprises. Just clean, strongly-typed code.
 
 ```csharp
@@ -38,19 +40,32 @@ Console.WriteLine(await math.MultiplyAsync(6, 7)); // 42
 
 ### Prerequisites
 
-- **.NET 9.0** or later
+- **.NET Standard 2.1** compatible framework (.NET Core 3.0+, .NET 5+, .NET Framework 4.8+ with .NET Standard 2.1 support)
 - **Python 3.7–3.13** installed on your system
 
-### NuGet Dependencies
+### NuGet Package
 
+📦 **[Install from NuGet →](https://www.nuget.org/packages/PySharp.Interop)**
+
+Install via Package Manager Console:
+```powershell
+Install-Package PySharp.Interop
+```
+
+Or via .NET CLI:
+```bash
+dotnet add package PySharp.Interop
+```
+
+Or add to your `.csproj`:
 ```xml
-<PackageReference Include="pythonnet" Version="3.0.4" />
+<PackageReference Include="PySharp.Interop" Version="1.0.1" />
 ```
 
 ### Clone & Build
 
 ```bash
-git clone https://github.com/yourusername/PySharp.git
+git clone https://github.com/mertyildiz41/PySharp.git
 cd PySharp
 dotnet build
 ```
