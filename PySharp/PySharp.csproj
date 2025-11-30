@@ -1,14 +1,42 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    
+    <!-- NuGet Package Metadata -->
+    <PackageId>PySharp</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>mertyildiz41</Authors>
+    <Company>PySharp</Company>
+    <Product>PySharp</Product>
+    <Description>Type-safe Python interop for C# — Call Python like it's native code. Define C# interfaces that map directly to Python classes and modules with full type safety and IntelliSense support.</Description>
+    <PackageTags>python;interop;pythonnet;csharp;dotnet;type-safe;ml;ai;transformers</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/mertyildiz41/PySharp</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/mertyildiz41/PySharp</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="pythonnet" Version="3.0.4" />
+  </ItemGroup>
+
+  <!-- Exclude example files from the library -->
+  <ItemGroup>
+    <Compile Remove="Program.cs" />
+    <Compile Remove="Examples\**" />
+    <None Remove="Examples\**" />
+  </ItemGroup>
+
+  <!-- Include README in package -->
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
 </Project>
